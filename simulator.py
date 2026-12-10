@@ -43,7 +43,10 @@ def run_simulation(product_name, city, state, region, ship_mode, model, encoders
             'Region': _encode_with_fallback(encoders['Region'], region),
             'Ship Mode': _encode_with_fallback(encoders['Ship Mode'], ship_mode),
             'Distance_km': dist,
-            'Order Month': 6, 'Order Weekday': 2, 'Profit Margin': 0.66, 'Units': 10
+            'Order Month': 6,
+            'Order Weekday': 2,
+            'Profit Margin': 0.66,
+            'Units': 10,
         }])
         pred_lt = model.predict(input_df)[0]
         results.append({'Factory': row['Factory'], 'Distance (km)': dist, 'Predicted Lead Time': pred_lt, 'Is Current': (row['Factory'] == current_f) if current_f is not None else False})
